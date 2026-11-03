@@ -268,7 +268,10 @@ def adjust_units(
             data_adjusted[var] = data_adjusted[var] * 1e10
         if var in ['cllvi_ano', 'clivi_ano', 'clwvi_ano', 'prw_ano']:
             data_adjusted[var] = data_adjusted[var] * 1e3
-        if var in ['sfcwind_conv_ano', 'uas_conv_ano', 'vas_conv_ano']:
+        if var in [
+            'sfcwind_conv_ano', 'uas_conv_ano', 'vas_conv_ano',
+            'downwind_uas_ano_grad', 'crosswind_vas_ano_grad',
+            ]:
             data_adjusted[var] = data_adjusted[var] * 1e6
         if var in ['wa_ano']:
             data_adjusted[var] = data_adjusted[var] * 1e3

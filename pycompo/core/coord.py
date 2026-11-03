@@ -65,17 +65,15 @@ def calc_sphere_laplacian(
     return dset
 
 
-def calc_sphere_convergence_components(
+def calc_sphere_wind_jacobian(
         dset: xr.Dataset,
         wind_vars: tuple[str, str],
         ) -> xr.Dataset:
     """ """
-    conv_compos = spherderiv.compute_hor_wind_conv_components_on_latlon(
+    jacobian_latlon = spherderiv.compute_2d_jacobian_on_latlon(
         dset[wind_vars[0]], dset[wind_vars[1]],
         )
-    dset[f'{wind_vars[0]}_conv'] = conv_compos[0]
-    dset[f'{wind_vars[1]}_conv'] = conv_compos[1]
-    return dset
+    return xr.merge([dset, jacobian_latlon])
 
 
 # ------------------------------------------------------------------------------

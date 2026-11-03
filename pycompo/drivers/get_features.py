@@ -119,6 +119,14 @@ def main():
             dsample, f"{feat_var}_ano", config['data']['timelag_idx'],
             )
         dsample = pccoord.calc_sphere_gradient_laplacian(dsample, grad_var)
+        if config['composite']['type'] == 'anomaly':
+            dsample = pccoord.calc_sphere_wind_jacobian(
+                dsample, tuple(f"{var}_ano" for var in wind_vars),
+                )
+        elif config['composite']['type'] == 'absolute':
+            dsample = pccoord.calc_sphere_wind_jacobian(
+                dsample, tuple(var for var in wind_vars),
+                )
         
         # calculate optional quantities
         if 'tas' in config['data']['study_vars']:
@@ -236,6 +244,7 @@ def process_one_timestep(
         elif config['composite']['type'] == 'absolute':
             featdata = pcwind.add_wind_grads(featdata, featprops, "tas")
     featdata = pcwind.add_rotate_winds(featdata, featprops)
+    featdata = pcwind.add_rotate_winds_conv(featdata, featprops)
 
     # remapping to composite coordinate and creating consistent output array
     compo_data = get_compo_coords_ds(featdata, config)
